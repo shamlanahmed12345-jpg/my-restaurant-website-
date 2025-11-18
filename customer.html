@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Details - Spice & Smile</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="animated-background">
+    <div class="stars"></div>
+    <div class="floating-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+  </div>
+  <header class="app-header">
+    <div>
+      <h1>Spice &amp; Smile</h1>
+      <p>Authentic South Indian Delights</p>
+    </div>
+    <div class="header-actions">
+      <a href="index.html" class="primary home-btn">🏠 Home</a>
+      <a href="index.html" class="secondary">📋 View Menu</a>
+    </div>
+  </header>
+
+  <main class="layout" style="position: relative; z-index: 1;">
+    <section class="customer-form-section card">
+      <div class="section-header">
+        <h2>👤 Customer Details</h2>
+        <p style="margin: 8px 0 0 0; color: var(--muted-dark); font-size: 0.95rem;">Please fill in your details to place your order</p>
+      </div>
+      
+      <form id="customerForm" class="customer-form">
+        <div class="form-row">
+          <label for="customerName">📝 Full Name *</label>
+          <input id="customerName" type="text" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="customerPhone">📱 Phone Number *</label>
+          <input id="customerPhone" type="tel" placeholder="e.g., +91 9876543210" pattern="[0-9+\s-]+" required>
+        </div>
+
+        <div class="form-row">
+          <label for="customerEmail">📧 Email Address</label>
+          <input id="customerEmail" type="email" placeholder="your.email@example.com">
+        </div>
+
+        <div class="form-row">
+          <label for="customerAddress">📍 Delivery Address *</label>
+          <textarea id="customerAddress" rows="3" placeholder="Enter your complete delivery address" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="customerCity">🏙️ City *</label>
+          <input id="customerCity" type="text" placeholder="Enter your city" required>
+        </div>
+
+        <div class="form-row">
+          <label for="customerPincode">📮 Pincode *</label>
+          <input id="customerPincode" type="text" placeholder="e.g., 600001" pattern="[0-9]{6}" maxlength="6" required>
+        </div>
+
+        <div class="form-row">
+          <label for="orderType">🍽️ Order Type *</label>
+          <select id="orderType" required>
+            <option value="">Select order type</option>
+            <option value="dine-in">Dine In</option>
+            <option value="takeaway">Takeaway</option>
+            <option value="delivery">Home Delivery</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="specialInstructions">💬 Special Instructions</label>
+          <textarea id="specialInstructions" rows="2" placeholder="Any special requests or instructions for your order (optional)"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary full-width">✅ Proceed to Order</button>
+          <button type="button" class="secondary full-width" onclick="window.location.href='index.html'">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="info-section card">
+      <h2>ℹ️ Order Information</h2>
+      <div class="info-content">
+        <div class="info-item">
+          <h3>📞 Contact Us</h3>
+          <p>Phone: +91 9876543210</p>
+          <p>Email: info@spiceandsmile.com</p>
+        </div>
+        <div class="info-item">
+          <h3>🕐 Operating Hours</h3>
+          <p>Monday - Sunday</p>
+          <p>7:00 AM - 11:00 PM</p>
+        </div>
+        <div class="info-item">
+          <h3>🚚 Delivery</h3>
+          <p>Free delivery on orders above ₹200</p>
+          <p>Delivery time: 30-45 minutes</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>© <span id="currentYear"></span> Spice &amp; Smile Restaurant · Crafted with love</p>
+  </footer>
+
+  <script src="customer.js"></script>
+</body>
+</html>
+

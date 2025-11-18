@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice & Smile - Restaurant POS</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="animated-background">
+    <div class="stars"></div>
+    <div class="floating-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+  </div>
+  <header class="app-header">
+    <div class="header-brand">
+      <h1 class="logo">Spice &amp; Smile</h1>
+      <p class="tagline">Authentic South Indian Delights</p>
+    </div>
+    <nav class="header-nav">
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="booking.html" target="_blank" class="primary book-now-btn">📅 Book Now</a>
+      <button id="toggleAdminPanel" class="admin-btn">⚙️</button>
+    </nav>
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+  </header>
+
+  <!-- Hero Section with Full-Screen Food Photography -->
+  <section class="hero-section">
+    <div class="hero-background">
+      <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1920&q=80');"></div>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <h2 class="hero-title">Experience Authentic South Indian Cuisine</h2>
+      <p class="hero-subtitle">Where tradition meets taste, and every meal tells a story</p>
+      <div class="hero-cta">
+        <a href="booking.html" target="_blank" class="hero-book-btn">Reserve Your Table</a>
+        <a href="#menu" class="hero-menu-btn">View Menu</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- Image Gallery Section -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Our Culinary Journey</h2>
+      <p class="section-subtitle">A glimpse into our kitchen and dining experience</p>
+      <div class="gallery-grid">
+        <div class="gallery-item large" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=80');">
+          <div class="gallery-overlay">
+            <h3>Traditional Dosa</h3>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80');">
+          <div class="gallery-overlay">
+            <h3>Spice & Aroma</h3>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80');">
+          <div class="gallery-overlay">
+            <h3>Fresh Ingredients</h3>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80');">
+          <div class="gallery-overlay">
+            <h3>Elegant Dining</h3>
+          </div>
+        </div>
+        <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80');">
+          <div class="gallery-overlay">
+            <h3>Chef's Special</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout" id="menu">
+    <section class="menu-section card">
+      <div class="section-header">
+        <h2>Menu</h2>
+        <button id="toggleManageMenu" class="link-button">Manage Menu</button>
+      </div>
+      <div id="menuGrid" class="menu-grid"></div>
+    </section>
+
+    <section class="cart-section card">
+      <h2>Billing</h2>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Total Items</span>
+          <span id="cartTotalItems">0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Bill</span>
+          <span id="cartTotalAmount">₹0.00</span>
+        </div>
+        <button id="payNowBtn" class="primary full-width">Pay Now</button>
+      </div>
+      <div id="qrModal" class="modal hidden">
+        <div class="modal-content qr-modal-content">
+          <button class="close-btn" id="closeQrModal">×</button>
+          <h3>💳 Payment Options</h3>
+          <p class="qr-subtitle">Choose your preferred payment method</p>
+          
+          <div class="payment-methods">
+            <div class="payment-tabs">
+              <button class="payment-tab active" data-method="upi">UPI</button>
+              <button class="payment-tab" data-method="phonepe">PhonePe</button>
+              <button class="payment-tab" data-method="gpay">Google Pay</button>
+              <button class="payment-tab" data-method="paytm">Paytm</button>
+            </div>
+            
+            <div class="payment-content">
+              <div class="payment-option active" id="upi-option">
+                <div class="qr-code-container">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=spiceandsmile@upi&pn=Spice%20%26%20Smile&cu=INR" alt="UPI QR Code" class="qr-code">
+                  <p class="qr-instruction">Scan with any UPI app</p>
+                </div>
+                <div class="payment-details">
+                  <p><strong>UPI ID:</strong> spiceandsmile@upi</p>
+                  <p><strong>Amount:</strong> <span id="paymentAmount">₹0.00</span></p>
+                </div>
+              </div>
+              
+              <div class="payment-option" id="phonepe-option">
+                <div class="qr-code-container">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=phonepe://pay?pa=spiceandsmile@ybl&pn=Spice%20%26%20Smile&am=AMOUNT&cu=INR" alt="PhonePe QR Code" class="qr-code">
+                  <p class="qr-instruction">Scan with PhonePe app</p>
+                </div>
+                <div class="payment-details">
+                  <p><strong>PhonePe ID:</strong> spiceandsmile@ybl</p>
+                  <p><strong>Amount:</strong> <span id="paymentAmountPhonePe">₹0.00</span></p>
+                </div>
+              </div>
+              
+              <div class="payment-option" id="gpay-option">
+                <div class="qr-code-container">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=tez://pay?pa=spiceandsmile@okaxis&pn=Spice%20%26%20Smile&am=AMOUNT&cu=INR" alt="Google Pay QR Code" class="qr-code">
+                  <p class="qr-instruction">Scan with Google Pay app</p>
+                </div>
+                <div class="payment-details">
+                  <p><strong>Google Pay ID:</strong> spiceandsmile@okaxis</p>
+                  <p><strong>Amount:</strong> <span id="paymentAmountGPay">₹0.00</span></p>
+                </div>
+              </div>
+              
+              <div class="payment-option" id="paytm-option">
+                <div class="qr-code-container">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=paytmmp://pay?pa=spiceandsmile@paytm&pn=Spice%20%26%20Smile&am=AMOUNT&cu=INR" alt="Paytm QR Code" class="qr-code">
+                  <p class="qr-instruction">Scan with Paytm app</p>
+                </div>
+                <div class="payment-details">
+                  <p><strong>Paytm ID:</strong> spiceandsmile@paytm</p>
+                  <p><strong>Amount:</strong> <span id="paymentAmountPaytm">₹0.00</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="payment-success-note">
+            <p>✅ After payment, your order will be confirmed automatically</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Sales Report - Integrated in Billing Section -->
+      <div class="sales-report-integrated">
+        <div class="report-header">
+          <h3>📊 Monthly Sales Report</h3>
+          <div class="report-controls-compact">
+            <input type="month" id="reportMonth" class="month-input-compact">
+            <button id="refreshReportBtn" class="secondary compact-btn">🔄</button>
+          </div>
+        </div>
+        
+        <div class="report-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-value" id="monthlyTransactions">0</div>
+            <div class="stat-label">Transactions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-value" id="monthlyItems">0</div>
+            <div class="stat-label">Items Sold</div>
+          </div>
+          <div class="stat-card highlight">
+            <div class="stat-icon">💰</div>
+            <div class="stat-value" id="monthlyRevenue">₹0.00</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-value" id="averageOrderValue">₹0.00</div>
+            <div class="stat-label">Avg Order Value</div>
+          </div>
+        </div>
+
+        <div class="report-table-container">
+          <table class="report-table-compact">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Items</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody id="salesReportBody">
+              <tr>
+                <td colspan="4" class="empty-state">No sales recorded for this month.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="management-section card hidden" id="manageMenuPanel">
+      <div class="section-header">
+        <div>
+          <h2>⚙️ Admin Panel</h2>
+          <p style="margin: 4px 0 0 0; color: var(--muted); font-size: 0.95rem;">Add, edit, change prices, or delete products from your menu</p>
+        </div>
+        <button id="closeManageMenu" class="link-button">✕ Close</button>
+      </div>
+      <div class="admin-form-section">
+        <h3>➕ Add New Product</h3>
+        <form id="menuForm" class="menu-form">
+          <input type="hidden" id="menuItemId">
+          <div class="form-row">
+            <label for="menuItemName">📝 Product Name</label>
+            <input id="menuItemName" type="text" placeholder="e.g., Pongal, Biryani, etc." required>
+          </div>
+          <div class="form-row">
+            <label for="menuItemPrice">💰 Price (₹)</label>
+            <input id="menuItemPrice" type="number" min="1" step="0.5" placeholder="e.g., 45.00" required>
+          </div>
+          <div class="form-row">
+            <label for="menuItemImage">🖼️ Image URL</label>
+            <input id="menuItemImage" type="url" placeholder="https://example.com/product-image.jpg" required>
+            <small style="color: var(--muted); font-size: 0.85rem; margin-top: 4px;">Enter a valid image URL or use local images (e.g., images/idly.jpg)</small>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary" id="saveMenuItemBtn">💾 Save Product</button>
+            <button type="button" class="secondary" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+      <div class="admin-table-section">
+        <h3>📋 Current Products</h3>
+        <table class="menu-table" id="manageMenuTable">
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Spice &amp; Smile</h3>
+          <p>Authentic South Indian Delights</p>
+          <p class="footer-tagline">Where every meal is a celebration of tradition and taste.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#menu">Menu</a></li>
+              <li><a href="#gallery">Gallery</a></li>
+              <li><a href="booking.html" target="_blank">Reservations</a></li>
+              <li><a href="#about">About Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Contact</h4>
+            <ul>
+              <li>📍 123 Restaurant Street, City</li>
+              <li>📞 +91 98765 43210</li>
+              <li>📧 info@spiceandsmile.com</li>
+              <li>🕐 Mon-Sun: 7:00 AM - 11:00 PM</li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#" class="social-link">Facebook</a>
+              <a href="#" class="social-link">Instagram</a>
+              <a href="#" class="social-link">Twitter</a>
+            </div>
+            <div class="footer-cta">
+              <a href="booking.html" target="_blank" class="footer-book-btn">Book Your Table</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="currentYear"></span> Spice &amp; Smile Restaurant. All rights reserved. · Crafted with ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <template id="menuCardTemplate">
+    <article class="menu-card">
+      <img class="menu-card-image" src="" alt="">
+      <div class="menu-card-body">
+        <h3 class="menu-card-title"></h3>
+        <p class="menu-card-price"></p>
+        <button class="add-button primary">Add to Cart</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="cartItemTemplate">
+    <div class="cart-item">
+      <div>
+        <h4 class="cart-item-name"></h4>
+        <p class="cart-item-price"></p>
+      </div>
+      <div class="cart-item-actions">
+        <button class="quantity-btn" data-action="decrement">-</button>
+        <span class="cart-item-quantity">1</span>
+        <button class="quantity-btn" data-action="increment">+</button>
+        <button class="delete-btn" title="Remove item">×</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- Booking Modal -->
+  <!-- Admin Panel Modal -->
+  <div id="adminPanelModal" class="modal hidden">
+    <div class="modal-content admin-modal-content">
+      <button class="close-btn" id="closeAdminPanel">×</button>
+      <h2>🛠️ Admin Panel</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="manage-products">Manage Products</button>
+        <button class="admin-tab" data-tab="sales-reports">Sales Reports</button>
+      </div>
+      
+      <div id="manage-products" class="admin-tab-content active">
+        <div class="admin-section">
+          <h3>Add New Product</h3>
+          <form id="adminProductForm" class="admin-form">
+            <input type="hidden" id="adminProductId">
+            <div class="form-group">
+              <label for="adminProductName">Product Name</label>
+              <input type="text" id="adminProductName" required>
+            </div>
+            <div class="form-group">
+              <label for="adminProductPrice">Price (₹)</label>
+              <input type="number" id="adminProductPrice" min="0" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="adminProductImage">Image URL</label>
+              <input type="text" id="adminProductImage" placeholder="https://example.com/image.jpg">
+              <p class="hint">Leave empty to use default image</p>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="saveProductBtn" class="primary">Save Product</button>
+              <button type="button" id="cancelEditProductBtn" class="secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+        
+        <div class="admin-section">
+          <h3>Product List</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductList">
+                <!-- Products will be populated by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <div id="sales-reports" class="admin-tab-content">
+        <div class="admin-section">
+          <h3>Sales Reports</h3>
+          <div class="report-filters">
+            <div class="form-group">
+              <label for="reportPeriod">Report Period</label>
+              <select id="reportPeriod" class="form-control">
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month" selected>This Month</option>
+                <option value="year">This Year</option>
+                <option value="custom">Custom Range</option>
+              </select>
+            </div>
+            <div id="customDateRange" class="hidden">
+              <div class="form-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="endDate">End Date</label>
+                <input type="date" id="endDate" class="form-control">
+              </div>
+            </div>
+            <button id="generateReportBtn" class="primary">Generate Report</button>
+          </div>
+          <div id="reportResults" class="report-results">
+            <!-- Report results will be displayed here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="modal hidden">
+    <div class="modal-content booking-modal-content">
+      <button class="close-btn" id="closeBookingModal">×</button>
+      <h2>📅 Reserve Your Table</h2>
+      <p class="booking-subtitle">Experience authentic South Indian delights at Spice & Smile</p>
+      
+      <!-- Table Availability Display -->
+      <div class="table-availability-section">
+        <h3>🪑 Available Tables</h3>
+        <div id="tableAvailability" class="table-grid"></div>
+        <div id="selectedTableInfo" class="selected-table-info hidden"></div>
+      </div>
+
+      <!-- Booking Form -->
+      <form id="bookingForm" class="booking-form">
+        <div class="form-row">
+          <label for="bookingDate">📆 Select Date</label>
+          <input type="date" id="bookingDate" required min="">
+        </div>
+        
+        <div class="form-row">
+          <label for="bookingTime">🕐 Select Time</label>
+          <select id="bookingTime" required>
+            <option value="">Choose a time</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="bookingGuests">👥 Number of Guests</label>
+          <select id="bookingGuests" required>
+            <option value="">Select guests</option>
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+            <option value="6">6 Guests</option>
+            <option value="7">7 Guests</option>
+            <option value="8">8+ Guests</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="customerName">👤 Full Name *</label>
+          <input type="text" id="customerName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="customerEmail">📧 Email Address *</label>
+          <input type="email" id="customerEmail" placeholder="your.email@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <label for="customerPhone">📱 Phone Number *</label>
+          <input type="tel" id="customerPhone" placeholder="+91 98765 43210" required pattern="[+]?[0-9\s-]{10,}">
+        </div>
+
+        <div class="form-row">
+          <label for="customerAddress">📍 Address *</label>
+          <textarea id="customerAddress" rows="2" placeholder="Enter your complete address" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="customerCity">🏙️ City *</label>
+          <input type="text" id="customerCity" placeholder="Enter your city" required>
+        </div>
+
+        <div class="form-row">
+          <label for="customerPincode">📮 Pincode *</label>
+          <input type="text" id="customerPincode" placeholder="e.g., 600001" pattern="[0-9]{6}" maxlength="6" required>
+        </div>
+
+        <div class="form-row">
+          <label for="specialRequests">💬 Special Requests</label>
+          <textarea id="specialRequests" rows="3" placeholder="Any dietary restrictions, allergies, or special occasions?"></textarea>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="marketingOptIn">
+            <span>I would like to receive promotional offers and updates via email</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary full-width" id="confirmBookingBtn">✅ Confirm Reservation</button>
+          <button type="button" class="secondary full-width" id="cancelBookingBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="bookingConfirmationModal" class="modal hidden">
+    <div class="modal-content confirmation-modal-content">
+      <div class="confirmation-icon">✅</div>
+      <h2>Reservation Confirmed!</h2>
+      <div id="confirmationDetails" class="confirmation-details"></div>
+      <button class="primary full-width" id="closeConfirmationBtn">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="booking-notifications.js"></script>
+  <script src="booking.js"></script>
+  <script>
+    // Mobile menu toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const headerNav = document.querySelector('.header-nav');
+    
+    if (mobileMenuToggle && headerNav) {
+      mobileMenuToggle.addEventListener('click', () => {
+        headerNav.classList.toggle('mobile-open');
+      });
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Header scroll effect
+    let lastScroll = 0;
+    const header = document.querySelector('.app-header');
+    if (header) {
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+        lastScroll = currentScroll;
+      });
+    }
+  </script>
+</body>
+</html>
+
